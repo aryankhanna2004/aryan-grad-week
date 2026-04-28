@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* shadcn-style tokens — dark, editorial */
+    --background: 20 14% 4%;
+    --foreground: 40 30% 96%;
+    --card: 20 14% 7%;
+    --card-foreground: 40 30% 96%;
+    --primary: 24 85% 58%;
+    --primary-foreground: 20 14% 6%;
+    --secondary: 20 14% 12%;
+    --secondary-foreground: 40 30% 96%;
+    --muted: 20 14% 10%;
+    --muted-foreground: 40 10% 65%;
+    --accent: 24 85% 58%;
+    --accent-foreground: 20 14% 6%;
+    --border: 20 14% 16%;
+    --input: 20 14% 16%;
+    --ring: 24 85% 58%;
+    --radius: 1rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+  }
+  h1, h2, h3, .font-display {
+    font-family: "Instrument Serif", ui-serif, Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+  .glass {
+    background: color-mix(in oklab, hsl(var(--card)) 70%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  }
+}
+
+::selection { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: hsl(var(--background)); }
+::-webkit-scrollbar-thumb { background: hsl(var(--secondary)); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--border)); }
